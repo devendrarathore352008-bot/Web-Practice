@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+
+      #input {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-left: 10px;
+      }
+
+      #tasks {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-left: 10px;
+      }
+
+      #output {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="input">
+      <input id="value1" type="number" required placeholder="First value" />
+      <input id="value2" type="number" required placeholder="Second value" />
+    </div>
+    <div id="tasks">
+      <button id="addBtn">Add (+)</button>
+      <button id="subBtn">Subtract (-)</button>
+    </div>
+    <div id="output">
+      <label for="resultBox">Result: </label>
+      <output id="resultBox" for="value1 value2">0</output>
+    </div>
+
+    <script>
+      const input1 = document.getElementById("value1");
+      const input2 = document.getElementById("value2");
+      const addButton = document.getElementById("addBtn");
+      const subButton = document.getElementById("subBtn");
+      const resultBox = document.getElementById("resultBox");
+
+      addButton.addEventListener("click", function () {
+        if (input1.value === "" || input2.value === "") {
+          resultBox.textContent = "Please enter both values";
+          return;
+        }
+        const val1 = Number(input1.value);
+        const val2 = Number(input2.value);
+
+        resultBox.textContent = val1 + val2;
+      });
+
+      subButton.addEventListener("click", function () {
+        if (input1.value === "" || input2.value === "") {
+          resultBox.textContent = "Please enter both values";
+          return;
+        }
+        const val1 = Number(input1.value);
+        const val2 = Number(input2.value);
+
+        resultBox.textContent = val1 - val2;
+      });
+    </script>
+  </body>
+</html>
